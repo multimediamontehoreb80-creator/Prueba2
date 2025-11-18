@@ -1,0 +1,18 @@
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# Fresh build directory
+_fresh/
+fresh.gen.ts
+# npm dependencies
+node_modules/
+# Editor y entorno
+.vscode/
+.idea/
+
+# Base de datos
+db/data/

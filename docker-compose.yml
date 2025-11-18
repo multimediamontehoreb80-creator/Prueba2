@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16
+    container_name: airbnb-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: airbnb_db
+      # endurece la auth desde el inicio
+      POSTGRES_INITDB_ARGS: "--auth-local=scram-sha-256 --auth-host=scram-sha-256"
+    ports:
+      - "55432:5432"
+    volumes:
+      # datos persistentes
+      - ./db/data:/var/lib/postgresql/data
+      # scripts de inicialización (se ejecutan SOLO en el primer arranque del volumen)
+      - ./db/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d airbnb_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
